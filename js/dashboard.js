@@ -36,22 +36,22 @@ function renderDashboard() {
 
   // Stat cards — no OCR text here, only formatted numbers; safe.
   document.getElementById('statsRow').innerHTML = `
-    <div class="scard cb"><div class="scard-bg">💼</div>
-      <div class="slabel">Total Portfolio Value</div>
+    <div class="scard">
+      <div class="slabel">Total Value</div>
       <div class="sval">${esc(fmt(D.totalValue))}</div>
       <div class="ssub">${D.holdings.length} position${D.holdings.length !== 1 ? 's' : ''} + cash</div></div>
-    <div class="scard cg"><div class="scard-bg">📊</div>
-      <div class="slabel">Total P&L</div>
+    <div class="scard">
+      <div class="slabel">Total P&amp;L</div>
       <div class="sval ${plClass}">${D.totalGainLoss >= 0 ? '+' : ''}${esc(fmt(D.totalGainLoss))}</div>
-      <div class="ssub ${plClass}">${esc(fmtPct(D.totalGainLossPct))} overall return</div></div>
-    <div class="scard cp"><div class="scard-bg">📅</div>
+      <div class="ssub ${plClass}">${esc(fmtPct(D.totalGainLossPct))}</div></div>
+    <div class="scard">
       <div class="slabel">Day Change</div>
       <div class="sval ${dayClass}">${D.totalDayChange >= 0 ? '+' : ''}${esc(fmt(D.totalDayChange))}</div>
       <div class="ssub ${dayClass}">${esc(fmtPct(D.totalDayPct))} today</div></div>
-    <div class="scard cy"><div class="scard-bg">💵</div>
-      <div class="slabel">Buying Power</div>
+    <div class="scard">
+      <div class="slabel">Cash</div>
       <div class="sval">${esc(fmt(D.cash))}</div>
-      <div class="ssub">Cash &amp; money market</div></div>
+      <div class="ssub">buying power</div></div>
   `;
 
   // Holdings table — symbol and name come from OCR; must be escaped.
@@ -72,7 +72,6 @@ function renderDashboard() {
         <span>${wPct}%</span></div></td>
       <td class="${dayC}">${h.dayChange >= 0 ? '+' : ''}${esc(fmt(h.dayChange))}</td>
       <td class="${glC}">${h.gainLoss  >= 0 ? '+' : ''}${esc(fmt(h.gainLoss))}</td>
-      <td class="${glC}">${esc(fmtPct(h.gainLossPct))}</td>
     </tr>`;
   }).join('');
 

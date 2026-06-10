@@ -23,6 +23,7 @@ const SECTOR_COLORS = {
   'Industrials':            '#64748b',
   'Real Estate':            '#a78bfa',
   'Utilities':              '#fbbf24',
+  'Defense':                '#94a3b8',
   'Cash':                   '#475569'
 };
 

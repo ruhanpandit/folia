@@ -372,13 +372,22 @@ function parsePortfolioText(rawText) {
     let price = 0, priceChange = 0, marketValue = 0, dayChange = 0, gainLoss = 0;
 
     if (dollars.length >= 5) {
-      // Full Schwab row: Price | PriceChange | MarketValue | DayChange | GainLoss
+      // Full Schwab row: Price | PriceChange | MarketValue | DayChange | CostBasis
+      // The Gain/Loss column on Schwab shows only a % (no $ sign), so DOLLAR_RE never
+      // captures it. The 5th dollar value is Cost Basis, not Gain/Loss.
+      // Detect cost-basis layout: if the 5th value is positive and large relative to
+      // market value (> 30%), it's cost basis — derive gain/loss from it.
       // Trust positional order — do NOT swap. KLAC has price $1,516 > MV $211 (fractional share).
       price       = Math.abs(dollars[0]);
       priceChange = dollars[1];
       marketValue = Math.abs(dollars[2]);
       dayChange   = dollars[3];
-      gainLoss    = dollars[4];
+      const d4 = dollars[4];
+      if (d4 > 0 && marketValue > 0 && d4 > marketValue * 0.3) {
+        gainLoss = marketValue - d4;   // 5th value is cost basis
+      } else {
+        gainLoss = d4;                 // 5th value is actual gain/loss
+      }
     } else if (dollars.length === 4) {
       price       = Math.abs(dollars[0]);
       marketValue = Math.abs(dollars[1]);
@@ -425,7 +434,16 @@ function parsePortfolioText(rawText) {
     const td = (totLine.match(DOLLAR_RE) || []).map(parseDollar).filter(Boolean);
     if (td[0]) totalEquitiesValue = Math.abs(td[0]);
     if (td[1]) totalDayChange = td[1];
-    if (td[2]) totalGainLoss = td[2];
+    if (td[2]) {
+      // Same cost-basis heuristic: Schwab's total row shows Cost Basis total as
+      // the 3rd dollar value, with Gain/Loss as a % only.
+      const ev = totalEquitiesValue;
+      if (td[2] > 0 && ev > 0 && td[2] > ev * 0.3) {
+        totalGainLoss = ev - td[2];   // td[2] is total cost basis
+      } else {
+        totalGainLoss = td[2];
+      }
+    }
   }
 
   return { holdings, cash, totalEquitiesValue, totalDayChange, totalGainLoss };
@@ -442,7 +460,7 @@ function inferSector(sym) {
     ORCL:'Technology',IBM:'Technology',CSCO:'Technology',QCOM:'Technology',AVGO:'Technology',
     TXN:'Technology',KLAC:'Technology',AMAT:'Technology',LRCX:'Technology',MU:'Technology',
     MRVL:'Technology',NXPI:'Technology',ON:'Technology',DELL:'Technology',HPQ:'Technology',
-    HPE:'Technology',ADBE:'Technology',NOW:'Technology',SNOW:'Technology',PLTR:'Technology',
+    HPE:'Technology',ADBE:'Technology',NOW:'Technology',SNOW:'Technology',PLTR:'Defense',
     UBER:'Technology',SPOT:'Technology',DDOG:'Technology',NET:'Technology',CRWD:'Technology',
     PANW:'Technology',ZS:'Technology',OKTA:'Technology',SHOP:'Technology',SQ:'Technology',
     PYPL:'Technology',COIN:'Technology',HOOD:'Technology',SOFI:'Technology',SMCI:'Technology',

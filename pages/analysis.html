@@ -3,15 +3,13 @@
   <!-- Controls -->
   <div class="panel">
     <div class="panel-head">
-      <div class="panel-title">
-        <div class="ptdot" style="background:var(--purple)"></div>Personalize Your Analysis
-      </div>
+      <div class="panel-title">Risk Profile</div>
     </div>
     <div class="controls-grid">
       <div>
         <span class="cg-label">Risk Tolerance</span>
         <div class="slider-row">
-          <span>🛡 Conservative</span><span>⚖ Moderate</span><span>🚀 Aggressive</span>
+          <span>Conservative</span><span>Moderate</span><span>Aggressive</span>
         </div>
         <input type="range" class="risk-range" id="riskSlider" min="1" max="10" value="5" oninput="updateAnalysis()">
         <div class="badge-row">
@@ -21,7 +19,7 @@
       <div>
         <span class="cg-label">Investment Timeframe</span>
         <div class="slider-row">
-          <span>⚡ Short-term</span><span>📆 Medium</span><span>🌱 Long-term</span>
+          <span>Short-term</span><span>Medium</span><span>Long-term</span>
         </div>
         <input type="range" class="time-range" id="timeSlider" min="1" max="5" value="3" oninput="updateAnalysis()">
         <div class="badge-row">
@@ -33,10 +31,8 @@
 
   <!-- Health Score -->
   <div class="panel">
-    <div class="panel-title" style="margin-bottom:.2rem;">
-      <div class="ptdot" style="background:var(--green)"></div>Portfolio Health Score
-    </div>
-    <div id="healthCtx" style="font-size:.75rem;color:var(--txt2);margin-top:.3rem;margin-bottom:.2rem;"></div>
+    <div class="panel-title" style="margin-bottom:.2rem;">Portfolio Health</div>
+    <div id="healthCtx" style="font-size:.72rem;color:var(--txt2);margin-top:.3rem;margin-bottom:.2rem;"></div>
     <div class="health-row">
       <div style="flex:1;">
         <div class="health-bar-bg"><div class="health-bar-fill" id="healthBar"></div></div>
@@ -50,26 +46,23 @@
   <div class="ag">
     <div class="panel" style="margin-bottom:0;">
       <div class="acard-title">
-        <div class="acard-icon icon-g">✅</div>Strengths
+        <div class="acard-icon icon-g">+</div>Strengths
       </div>
       <ul class="alist" id="strengthsList"></ul>
     </div>
     <div class="panel" style="margin-bottom:0;">
       <div class="acard-title">
-        <div class="acard-icon icon-r">⚠️</div>Weaknesses &amp; Risks
+        <div class="acard-icon icon-r">−</div>Risks
       </div>
       <ul class="alist" id="weaknessesList"></ul>
     </div>
   </div>
-  <div style="margin-bottom:1.25rem;"></div>
+  <div style="margin-bottom:1.1rem;"></div>
 
   <!-- Recommendations -->
   <div class="panel">
     <div class="panel-head" style="margin-bottom:.5rem;">
-      <div class="panel-title">
-        <div class="acard-icon icon-b" style="width:28px;height:28px;font-size:.85rem;">💡</div>
-        Personalized Recommendations
-      </div>
+      <div class="panel-title">Recommendations</div>
     </div>
     <div id="recList"></div>
   </div>
